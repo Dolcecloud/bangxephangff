@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MENU BẢNG NGƯỜI CHƠI SINH TỒN - Free Fire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 10px;
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 50%, #f5f5f5 100%);
+            background-image:
+                radial-gradient(circle at 20% 80%, rgba(34, 139, 34, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(128, 128, 128, 0.05) 0%, transparent 50%);
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #228B22, #90EE90);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 2px rgba(128, 128, 128, 0.1);
+        }
+        .subtitle {
+            font-size: 1em;
+            color: #666;
+            font-weight: 300;
+            margin: 0;
+        }
+        /* Menu Tabs Hiện Đại */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 3px;
+            box-shadow: 0 2px 8px rgba(128, 128, 128, 0.1);
+            overflow: hidden;
+            flex-wrap: wrap;
+        }
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 8px 16px;
+            margin: 2px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: #666;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .tab-button:hover {
+            color: #228B22;
+            transform: translateY(-1px);
+        }
+        .tab-button.active {
+            background: linear-gradient(135deg, #228B22, #32CD32);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(34, 139, 34, 0.3);
+        }
+        /* Nội dung bảng */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 0 auto 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(128, 128, 128, 0.15);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease;
+            font-size: 0.85em;
+        }
+        table:hover {
+            transform: translateY(-1px);
+        }
+        th, td {
+            border: 1px solid rgba(128, 128, 128, 0.3);
+            padding: 8px 4px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+        th {
+            background: linear-gradient(90deg, #228B22, #32CD32);
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            font-size: 0.8em;
+        }
+        tr:nth-child(even) {
+            background: rgba(144, 238, 144, 0.1);
+        }
+        tr:hover {
+            background: rgba(34, 139, 34, 0.1);
+            transform: scale(1.01);
+            box-shadow: 0 2px 6px rgba(128, 128, 128, 0.2);
+        }
+        .editable {
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 400;
+            min-height: 1em;
+            padding: 2px;
+        }
+        .editable:hover {
+            background: rgba(144, 238, 144, 0.3);
+            box-shadow: 0 0 4px rgba(34, 139, 34, 0.3);
+            transform: translateX(1px);
+        }
+        input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-size: inherit;
+            color: #333;
+            font-family: inherit;
+            font-weight: 300;
+        }
+        .ff-icon::before {
+            content: "🌿";
+            margin-right: 4px;
+            font-size: 1em;
+        }
+        .controls {
+            text-align: center;
+            margin-top: 15px;
+        }
+        button {
+            background: linear-gradient(135deg, #228B22, #32CD32);
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(128, 128, 128, 0.2);
+            margin: 0 3px;
+        }
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(34, 139, 34, 0.3);
+        }
+        .input-button {
+            background: linear-gradient(135deg, #FF4500, #FF6347);
+        }
+        .input-button:hover {
+            box-shadow: 0 4px 8px rgba(255, 69, 0, 0.3);
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 2% auto;
+            padding: 15px;
+            border-radius: 15px;
+            width: 95%;
+            max-width: 600px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            font-size: 0.85em;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .close:hover {
+            color: #228B22;
+        }
+        .input-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .input-table th, .input-table td {
+            padding: 6px 2px;
+            text-align: center;
+            border: 1px solid #ddd;
+            font-size: 0.8em;
+        }
+        .input-table input, .input-table select {
+            width: 40px;
+            padding: 3px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 0.8em;
+        }
+        .calc-cell {
+            font-weight: bold;
+            color: #228B22;
+        }
+        .error {
+            color: red;
+            font-size: 0.8em;
+        }
+        /* Responsive */
+        @media (min-width: 769px) {
+            body { padding: 20px; }
+            h1 { font-size: 3em; letter-spacing: 1px; }
+            .subtitle { font-size: 1.2em; }
+            table { width: 85%; font-size: 1em; }
+            th, td { padding: 15px; }
+            .tab-button { padding: 12px 24px; font-size: 1em; }
+            button { padding: 10px 20px; font-size: 1em; }
+            .menu-tabs { padding: 5px; border-radius: 50px; }
+            .modal-content { width: 80%; max-width: 900px; padding: 20px; }
+            .input-table th, .input-table td { padding: 8px; font-size: 0.9em; }
+            .input-table input { width: 60px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>MENU BẢNG NGƯỜI CHƠI SINH TỒN</h1>
+        <p class="subtitle">Chọn bảng để xem xếp hạng</p>
+    </div>
+   
+    <div class="menu-tabs">
+        <button class="tab-button active" onclick="openTab(event, 'bangA')">Bảng A</button>
+        <button class="tab-button" onclick="openTab(event, 'bangB')">Bảng B</button>
+        <button class="tab-button" onclick="openTab(event, 'bangC')">Bảng C</button>
+    </div>
+    <!-- Bảng A -->
+    <div id="bangA" class="tab-content active">
+        <h2 style="text-align: center; color: #228B22; font-size: 1.2em; margin-bottom: 10px;">Bảng A</h2>
+        <table id="tableA">
+            <tr>
+                <th>Thứ hạng</th>
+                <th>Tên đội</th>
+                <th>Số điểm</th>
+            </tr>
+            <tr><td>1</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">RRQ Kazu</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+            <tr><td>2</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">Fluxo</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+            <tr><td>3</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">Buriram United Esports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+            <tr><td>4</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">Team Solid</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+            <tr><td>5</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">Movistar R7</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+            <tr><td>6</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">All Gamers Global</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+            <tr><td>7</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">E1 Sports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+            <tr><td>8</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">P Esports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+            <tr><td>9</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">EVOS Divine</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+            <tr><td>10</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">Team Falcons</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+            <tr><td>11</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">Heavy</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+            <tr><td>12</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'A')">GOW Esports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'A')">0</td></tr>
+        </table>
+        <div class="controls">
+            <button class="input-button" onclick="openInputModal('A')">Nhập Kết Quả Trận Đấu A</button>
+            <button onclick="resetTable('A')">Reset Bảng A</button>
+        </div>
+    </div>
+    <!-- Bảng B -->
+    <div id="bangB" class="tab-content">
+        <h2 style="text-align: center; color: #228B22; font-size: 1.2em; margin-bottom: 10px;">Bảng B</h2>
+        <table id="tableB">
+            <tr>
+                <th>Thứ hạng</th>
+                <th>Tên đội</th>
+                <th>Số điểm</th>
+            </tr>
+            <tr><td>1</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">RRQ Kazu</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+            <tr><td>2</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">Fluxo</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+            <tr><td>3</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">Buriram United Esports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+            <tr><td>4</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">Team Solid</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+            <tr><td>5</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">Movistar R7</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+            <tr><td>6</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">All Gamers Global</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+            <tr><td>7</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">E1 Sports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+            <tr><td>8</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">P Esports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+            <tr><td>9</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">EVOS Divine</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+            <tr><td>10</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">Team Falcons</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+            <tr><td>11</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">Heavy</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+            <tr><td>12</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'B')">GOW Esports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'B')">0</td></tr>
+        </table>
+        <div class="controls">
+            <button class="input-button" onclick="openInputModal('B')">Nhập Kết Quả Trận Đấu B</button>
+            <button onclick="resetTable('B')">Reset Bảng B</button>
+        </div>
+    </div>
+    <!-- Bảng C -->
+    <div id="bangC" class="tab-content">
+        <h2 style="text-align: center; color: #228B22; font-size: 1.2em; margin-bottom: 10px;">Bảng C</h2>
+        <table id="tableC">
+            <tr>
+                <th>Thứ hạng</th>
+                <th>Tên đội</th>
+                <th>Số điểm</th>
+            </tr>
+            <tr><td>1</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">RRQ Kazu</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+            <tr><td>2</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">Fluxo</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+            <tr><td>3</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">Buriram United Esports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+            <tr><td>4</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">Team Solid</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+            <tr><td>5</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">Movistar R7</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+            <tr><td>6</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">All Gamers Global</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+            <tr><td>7</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">E1 Sports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+            <tr><td>8</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">P Esports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+            <tr><td>9</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">EVOS Divine</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+            <tr><td>10</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">Team Falcons</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+            <tr><td>11</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">Heavy</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+            <tr><td>12</td><td class="editable ff-icon" contenteditable="true" onblur="updateCell(this, 'C')">GOW Esports</td><td class="editable" contenteditable="true" onblur="updateCell(this, 'C')">0</td></tr>
+        </table>
+        <div class="controls">
+            <button class="input-button" onclick="openInputModal('C')">Nhập Kết Quả Trận Đấu C</button>
+            <button onclick="resetTable('C')">Reset Bảng C</button>
+        </div>
+    </div>
+
+    <!-- Modal Nhập Kết Quả -->
+    <div id="inputModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeInputModal()">&times;</span>
+            <h3 style="text-align: center; color: #228B22; margin-bottom: 10px;">Nhập Kết Quả Trận Đấu (Xếp hạng + Số mạng) - FFWS</h3>
+            <p style="text-align: center; font-size: 0.8em; color: #666; margin-bottom: 10px;">Xếp hạng: 1st=12điểm, 2nd=9điểm, 3rd=8điểm, 4th=7điểm, 5th=6điểm, 6th=5điểm, 7th=4điểm, 8th=3điểm, 9th=2điểm, 10th=1điểm, 11-12th=0điểm + 1điểm/mạng<br>Nhập xếp hạng (1-12, duy nhất) và số mạng cho từng đội. Tự động tính xem trước!</p>
+            <div style="overflow-x: auto;">
+                <table class="input-table">
+                    <thead>
+                        <tr>
+                            <th>Đội</th>
+                            <th>Xếp hạng<br>(1-12)</th>
+                            <th>Số mạng<br>(0-50)</th>
+                            <th>Điểm hiện tại</th>
+                            <th>Thưởng xếp hạng</th>
+                            <th>Điểm cộng thêm</th>
+                            <th>Tổng mới</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inputTableBody">
+                        <!-- Được điền bằng JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div style="text-align: center;">
+                <button onclick="calculatePoints()" style="background: linear-gradient(135deg, #32CD32, #228B22);">Xác Nhận & Cập Nhật Bảng</button>
+                <button onclick="closeInputModal()" style="background: #ccc;">Hủy</button>
+            </div>
+            <div id="errorMsg" class="error" style="text-align: center; display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentTableId = '';
+        let teamData = []; // Lưu dữ liệu đội để preview
+        const placementBonus = [12, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 0]; // FFWS chuẩn
+
+        // Tải dữ liệu tên đội từ localStorage khi load trang
+        window.onload = function() {
+            ['A', 'B', 'C'].forEach(id => {
+                const savedTeams = localStorage.getItem(`teams${id}`);
+                if (savedTeams) {
+                    const teams = JSON.parse(savedTeams);
+                    const table = document.getElementById(`table${id}`);
+                    const rows = table.querySelectorAll('tr:nth-child(n+2)');
+                    teams.forEach((name, i) => {
+                        if (rows[i]) {
+                            rows[i].cells[1].textContent = name;
+                        }
+                    });
+                }
+            });
+            // Cập nhật thứ hạng ban đầu
+            ['A', 'B', 'C'].forEach(id => updateRanks(id));
+        };
+
+        function openTab(evt, tabName) {
+            var tabcontent = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            var tabbuttons = document.getElementsByClassName("tab-button");
+            for (var i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function updateCell(cell, tableId) {
+            cell.contentEditable = false;
+            setTimeout(() => { cell.contentEditable = true; }, 100);
+            // Lưu tên đội nếu chỉnh sửa tên
+            if (cell.parentNode.cells[1] === cell) { // Nếu là cột tên đội
+                saveTeams(tableId);
+            }
+            updateRanks(tableId);
+            console.log(`Updated in ${tableId}:`, cell.textContent.trim());
+        }
+
+        // Lưu tên đội vào localStorage
+        function saveTeams(tableId) {
+            const table = document.getElementById(`table${tableId}`);
+            const teams = Array.from(table.querySelectorAll('tr:nth-child(n+2)')).map(row => row.cells[1].textContent.trim());
+            localStorage.setItem(`teams${tableId}`, JSON.stringify(teams));
+        }
+
+        function resetTable(tableId) {
+            const table = document.getElementById(`table${tableId}`);
+            // Chỉ reset điểm về 0, giữ nguyên tên đội
+            table.querySelectorAll('tr:nth-child(n+2) td:last-child').forEach(cell => {
+                cell.textContent = '0';
+            });
+            updateRanks(tableId);
+            alert(`Bảng ${tableId} đã được reset điểm về 0! (Tên đội được giữ nguyên)`);
+        }
+
+        function updateRanks(tableId) {
+            const table = document.getElementById(`table${tableId}`);
+            const rows = Array.from(table.querySelectorAll('tr:nth-child(n+2)'));
+            rows.sort((a, b) => {
+                const pointsA = parseInt(a.cells[2].textContent) || 0;
+                const pointsB = parseInt(b.cells[2].textContent) || 0;
+                return pointsB - pointsA;
+            }).forEach((row, index) => {
+                table.appendChild(row);
+                row.cells[0].textContent = index + 1;
+            });
+        }
+
+        function openInputModal(tableId) {
+            currentTableId = tableId;
+            const table = document.getElementById(`table${tableId}`);
+            const rows = Array.from(table.querySelectorAll('tr:nth-child(n+2)'));
+            teamData = rows.map(row => ({
+                name: row.cells[1].textContent.trim(),
+                currentPoints: parseInt(row.cells[2].textContent) || 0,
+                row: row
+            }));
+            const tbody = document.getElementById('inputTableBody');
+            tbody.innerHTML = '';
+            teamData.forEach((team, index) => {
+                const rowHtml = `
+                    <tr>
+                        <td style="max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${team.name}</td>
+                        <td><input type="number" id="place${index}" min="1" max="12" value="" onchange="updatePreview(${index})" style="background: #fff;"></td>
+                        <td><input type="number" id="kill${index}" min="0" max="50" value="0" onchange="updatePreview(${index})" style="background: #fff;"></td>
+                        <td>${team.currentPoints}</td>
+                        <td id="bonus${index}" class="calc-cell">-</td>
+                        <td id="add${index}" class="calc-cell">-</td>
+                        <td id="new${index}" class="calc-cell">-</td>
+                    </tr>`;
+                tbody.innerHTML += rowHtml;
+            });
+            document.getElementById('inputModal').style.display = 'block';
+            document.getElementById('errorMsg').style.display = 'none';
+        }
+
+        function updatePreview(index) {
+            const placeInput = document.getElementById(`place${index}`);
+            const killInput = document.getElementById(`kill${index}`);
+            const place = parseInt(placeInput.value);
+            const kills = parseInt(killInput.value) || 0;
+            const current = teamData[index].currentPoints;
+            let bonusCell = document.getElementById(`bonus${index}`);
+            let addCell = document.getElementById(`add${index}`);
+            let newCell = document.getElementById(`new${index}`);
+
+            if (place >= 1 && place <= 12) {
+                const bonus = placementBonus[place - 1];
+                const add = bonus + kills;
+                const newTotal = current + add;
+                bonusCell.textContent = bonus;
+                addCell.textContent = `+${add}`;
+                newCell.textContent = newTotal;
+                bonusCell.style.color = '#228B22';
+                addCell.style.color = '#FF4500';
+                newCell.style.color = '#32CD32';
+            } else {
+                bonusCell.textContent = '-';
+                addCell.textContent = '-';
+                newCell.textContent = '-';
+                bonusCell.style.color = '#666';
+                addCell.style.color = '#666';
+                newCell.style.color = '#666';
+            }
+        }
+
+        function closeInputModal() {
+            document.getElementById('inputModal').style.display = 'none';
+            document.getElementById('errorMsg').style.display = 'none';
+            teamData = [];
+        }
+
+        function calculatePoints() {
+            let error = '';
+            let placements = [];
+            const n = 12;
+            for (let i = 0; i < n; i++) {
+                const place = parseInt(document.getElementById(`place${i}`).value);
+                if (!place || isNaN(place)) {
+                    error += `Chưa nhập xếp hạng cho đội ${teamData[i].name}.\n`;
+                } else if (place < 1 || place > 12) {
+                    error += `Xếp hạng đội ${teamData[i].name} phải từ 1-12.\n`;
+                } else if (placements.includes(place)) {
+                    error += `Xếp hạng ${place} bị trùng lặp.\n`;
+                } else {
+                    placements.push(place);
+                }
+            }
+            if (placements.length !== n) {
+                if (!error) error = 'Lỗi kiểm tra xếp hạng.\n';
+            }
+            if (error) {
+                document.getElementById('errorMsg').textContent = error;
+                document.getElementById('errorMsg').style.display = 'block';
+                return;
+            }
+
+            // Cập nhật điểm
+            teamData.forEach((team, i) => {
+                const place = parseInt(document.getElementById(`place${i}`).value);
+                const kills = parseInt(document.getElementById(`kill${i}`).value) || 0;
+                const bonus = placementBonus[place - 1];
+                const add = bonus + kills;
+                team.newPoints = team.currentPoints + add;
+                console.log(`${team.name}: Xếp hạng ${place}, Số mạng ${kills}, Thưởng ${bonus}, +${add} = ${team.newPoints}`);
+            });
+
+            // Sắp xếp theo newPoints
+            teamData.sort((a, b) => b.newPoints - a.newPoints);
+            const table = document.getElementById(`table${currentTableId}`);
+            // Remove all data rows first
+            const dataRows = Array.from(table.querySelectorAll('tr:nth-child(n+2)'));
+            dataRows.forEach(row => table.removeChild(row));
+            // Append in new order
+            teamData.forEach((team, index) => {
+                table.appendChild(team.row);
+                team.row.cells[2].textContent = team.newPoints;
+                team.row.cells[0].textContent = index + 1;
+            });
+
+            // Lưu tên đội sau cập nhật
+            saveTeams(currentTableId);
+
+            closeInputModal();
+            alert(`Đã cập nhật điểm cho Bảng ${currentTableId} thành công!\n(Xếp hạng + Số mạng theo FFWS)`);
+        }
+
+        // Đóng modal khi click ngoài
+        window.onclick = function(event) {
+            const modal = document.getElementById('inputModal');
+            if (event.target == modal) {
+                closeInputModal();
+            }
+        }
+    </script>
+</body>
+</html>
